@@ -45,7 +45,7 @@ class Reporter:
         if self._is_tty:
             try:
                 cols = os.get_terminal_size(sys.stderr.fileno()).columns
-            except (AttributeError, OSError):
+            except AttributeError, OSError:
                 cols = 80
             line = f"[{self._done}/{self._total}] {rel}"
             if len(line) > cols:
@@ -58,7 +58,7 @@ class Reporter:
         if self._is_tty:
             try:
                 cols = os.get_terminal_size(sys.stderr.fileno()).columns
-            except (AttributeError, OSError):
+            except AttributeError, OSError:
                 cols = 80
             print(f"\r{' ' * cols}\r{summary}", file=sys.stderr)
         else:
@@ -69,7 +69,7 @@ class Reporter:
         if self._is_tty:
             try:
                 cols = os.get_terminal_size(sys.stderr.fileno()).columns
-            except (AttributeError, OSError):
+            except AttributeError, OSError:
                 cols = 80
             print(f"\r{' ' * cols}\r", end="", flush=True, file=sys.stderr)
 
@@ -154,7 +154,7 @@ def extract_exif(photo_path: Path) -> dict:
                 try:
                     num, den = value.split("/")
                     value = f"{float(num) / float(den):g}"
-                except (ValueError, ZeroDivisionError):
+                except ValueError, ZeroDivisionError:
                     pass
             exif[field] = value
 
