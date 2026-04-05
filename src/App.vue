@@ -9,8 +9,14 @@ const route = useRoute();
   <div class="min-h-screen bg-neutral-950 text-neutral-300">
     <AppHeader />
     <RouterView v-slot="{ Component }">
-      <Transition name="fade" mode="out-in">
-        <component :is="Component" :key="route.path" />
+      <Transition
+        name="fade"
+        mode="out-in"
+      >
+        <component
+          :is="Component"
+          :key="route.path"
+        />
       </Transition>
     </RouterView>
   </div>

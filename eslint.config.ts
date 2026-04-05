@@ -5,7 +5,7 @@ import pluginVue from "eslint-plugin-vue";
 export default tseslint.config(
   eslint.configs.recommended,
   tseslint.configs.recommended,
-  pluginVue.configs["flat/essential"],
+  ...pluginVue.configs["flat/recommended"],
   {
     files: ["**/*.vue"],
     languageOptions: {

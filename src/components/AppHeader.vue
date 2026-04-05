@@ -100,8 +100,14 @@ onUnmounted(() => document.removeEventListener("keydown", onKeydown));
     :class="{ 'in-slideshow': hasPhoto }"
   >
     <nav class="flex items-center text-sm">
-      <template v-for="(item, i) in breadcrumbItems" :key="i">
-        <span v-if="i > 0" class="text-neutral-700 mx-1.5">/</span>
+      <template
+        v-for="(item, i) in breadcrumbItems"
+        :key="i"
+      >
+        <span
+          v-if="i > 0"
+          class="text-neutral-700 mx-1.5"
+        >/</span>
         <a
           v-if="item.to"
           :href="item.to"
@@ -112,9 +118,11 @@ onUnmounted(() => document.removeEventListener("keydown", onKeydown));
               : 'text-neutral-500 hover:text-neutral-300'
           "
           @click.prevent="navigate(item.to)"
-          >{{ item.label }}</a
-        >
-        <span v-else class="text-white">{{ item.label }}</span>
+        >{{ item.label }}</a>
+        <span
+          v-else
+          class="text-white"
+        >{{ item.label }}</span>
       </template>
     </nav>
     <nav class="flex gap-6">
@@ -124,8 +132,7 @@ onUnmounted(() => document.removeEventListener("keydown", onKeydown));
         :href="link.to"
         class="text-sm text-neutral-500 hover:text-neutral-300 transition-colors"
         @click.prevent="navigate(link.to)"
-        >{{ link.label }}</a
-      >
+      >{{ link.label }}</a>
     </nav>
   </header>
 </template>

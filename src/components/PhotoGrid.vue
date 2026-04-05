@@ -57,19 +57,19 @@ function thumbFallback(photo: Photo) {
             type="image/avif"
             :srcset="thumbSrcset(photo, 'avif')"
             sizes="(max-width: 640px) 50vw, (max-width: 1200px) 33vw, 25vw"
-          />
+          >
           <source
             type="image/jpeg"
             :srcset="thumbSrcset(photo, 'jpg')"
             sizes="(max-width: 640px) 50vw, (max-width: 1200px) 33vw, 25vw"
-          />
+          >
           <img
             :src="thumbFallback(photo)"
             :alt="photo.alt"
             class="w-full h-full object-cover transition-opacity duration-200"
             :class="i === activeIndex ? 'ring-2 ring-inset ring-white' : ''"
             loading="lazy"
-          />
+          >
         </picture>
       </button>
     </div>

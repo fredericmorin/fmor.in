@@ -45,24 +45,28 @@ const displayName = (name: string) =>
         type="image/avif"
         :srcset="srcset('avif')"
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-      />
+      >
       <source
         type="image/jpeg"
         :srcset="srcset('jpg')"
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-      />
+      >
       <img
         :src="fallbackSrc()"
         :alt="gallery.name"
         class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         loading="lazy"
-      />
+      >
     </picture>
     <!-- Overlay -->
     <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
     <div class="absolute bottom-0 left-0 right-0 px-4 py-3 text-left">
-      <p class="text-white text-sm font-medium leading-tight">{{ displayName(gallery.name) }}</p>
-      <p class="text-neutral-400 text-xs mt-0.5">{{ gallery.count }} photos</p>
+      <p class="text-white text-sm font-medium leading-tight">
+        {{ displayName(gallery.name) }}
+      </p>
+      <p class="text-neutral-400 text-xs mt-0.5">
+        {{ gallery.count }} photos
+      </p>
     </div>
   </button>
 </template>

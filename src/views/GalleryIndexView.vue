@@ -31,7 +31,10 @@ function openGallery(slug: string) {
     >
       {{ store.indexError }}
     </div>
-    <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0.5 p-0.5">
+    <div
+      v-else
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0.5 p-0.5"
+    >
       <GalleryCard
         v-for="gallery in store.index"
         :key="gallery.slug"

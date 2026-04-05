@@ -73,7 +73,10 @@ onUnmounted(() => document.removeEventListener("keydown", onKeydown));
 </script>
 
 <template>
-  <div class="slideshow-wrapper flex flex-col" style="height: calc(100vh - 40px)">
+  <div
+    class="slideshow-wrapper flex flex-col"
+    style="height: calc(100vh - 40px)"
+  >
     <!-- Photo area -->
     <div class="relative flex-1 flex items-center justify-center bg-neutral-900 overflow-hidden">
       <!-- Grid toggle -->
@@ -90,20 +93,27 @@ onUnmounted(() => document.removeEventListener("keydown", onKeydown));
       </div>
 
       <!-- Image -->
-      <picture v-if="photo" class="absolute inset-0 flex items-center justify-center">
+      <picture
+        v-if="photo"
+        class="absolute inset-0 flex items-center justify-center"
+      >
         <source
           v-if="avifSupported"
           type="image/avif"
           :srcset="srcset(photo, 'avif')"
           sizes="100vw"
-        />
-        <source type="image/jpeg" :srcset="srcset(photo, 'jpg')" sizes="100vw" />
+        >
+        <source
+          type="image/jpeg"
+          :srcset="srcset(photo, 'jpg')"
+          sizes="100vw"
+        >
         <img
           :src="fallbackSrc(photo)"
           :alt="photo.alt"
           class="photo-img w-full h-full object-contain select-none"
           draggable="false"
-        />
+        >
       </picture>
 
       <!-- Prev zone -->
@@ -113,9 +123,7 @@ onUnmounted(() => document.removeEventListener("keydown", onKeydown));
         aria-label="Previous photo"
         @click="emit('prev')"
       >
-        <span class="text-3xl text-white drop-shadow-lg group-hover:scale-110 transition-transform"
-          >‹</span
-        >
+        <span class="text-3xl text-white drop-shadow-lg group-hover:scale-110 transition-transform">‹</span>
       </button>
 
       <!-- Next zone -->
@@ -125,14 +133,16 @@ onUnmounted(() => document.removeEventListener("keydown", onKeydown));
         aria-label="Next photo"
         @click="emit('next')"
       >
-        <span class="text-3xl text-white drop-shadow-lg group-hover:scale-110 transition-transform"
-          >›</span
-        >
+        <span class="text-3xl text-white drop-shadow-lg group-hover:scale-110 transition-transform">›</span>
       </button>
     </div>
 
     <!-- EXIF bar -->
-    <ExifBar v-if="photo" :exif="photo.exif" :date="photo.date" />
+    <ExifBar
+      v-if="photo"
+      :exif="photo.exif"
+      :date="photo.date"
+    />
   </div>
 </template>
 

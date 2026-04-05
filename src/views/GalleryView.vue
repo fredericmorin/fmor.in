@@ -75,14 +75,25 @@ watch(
 
 <template>
   <div class="pt-10">
-    <div v-if="loading" class="flex items-center justify-center h-64 text-neutral-600 text-sm">
+    <div
+      v-if="loading"
+      class="flex items-center justify-center h-64 text-neutral-600 text-sm"
+    >
       Loading…
     </div>
-    <div v-else-if="error" class="flex items-center justify-center h-64 text-red-500 text-sm">
+    <div
+      v-else-if="error"
+      class="flex items-center justify-center h-64 text-red-500 text-sm"
+    >
       {{ error }}
     </div>
     <template v-else>
-      <PhotoGrid v-if="showGrid" :photos="photos" :active-index="lastViewedIndex ?? undefined" @select="openPhoto" />
+      <PhotoGrid
+        v-if="showGrid"
+        :photos="photos"
+        :active-index="lastViewedIndex ?? undefined"
+        @select="openPhoto"
+      />
       <PhotoSlideshow
         v-else
         :photos="photos"
