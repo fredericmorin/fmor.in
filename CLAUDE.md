@@ -8,6 +8,7 @@ Static photography site. Python image pipeline + Vue 3 SPA → HTML/CSS/JS outpu
 - `make serve` — run Python pipeline, then start Vite dev server
 - `make deploy` — full build + rsync to fmor.in:/data/fmor.in/htdocs
 - `make fmt` — format Python (ruff) and JS/HTML (prettier)
+- `make lint` — lint Python (ruff) and JS (eslint)
 - `make test` — run tests
 
 ## Code conventions
@@ -27,9 +28,16 @@ Static photography site. Python image pipeline + Vue 3 SPA → HTML/CSS/JS outpu
 - Build writes JSON manifests to `output/data/` for the SPA to fetch at runtime
 - Landing page is a meta-refresh redirect to `/photoblog/`; all section pages are SPA shells
 
+## Workflow
+
+Before marking any task done, you MUST:
+
+1. Run `make fmt` and `make lint` — fix any issues before committing.
+2. Update `README.md` if the change affects features, CLI usage, content workflow, Makefile targets, or output naming. Skipping this is not acceptable.
+
 ## README
 
-Keep README.md up to date when features change. It documents features, stack, content workflow, Makefile targets, and output naming.
+README.md documents features, stack, content workflow, Makefile targets, and output naming. It must be kept in sync with the code — update it in the same commit as the feature change.
 
 ## Git
 

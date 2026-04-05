@@ -29,3 +29,6 @@ fmt:
 lint:
 	uvx ruff check .
 	npm run lint
+
+upgrade:
+	uv sync --all-extras -U
