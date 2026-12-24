@@ -4,7 +4,7 @@
     "source.fixAll.eslint": "explicit"
   },
 
-  // Python — Ruff formatter + linter (mirrors `uvx ruff format` + `uvx ruff check --fix`)
+  // Python — Ruff formatter + linter (mirrors `ruff format` + `ruff check --fix` in `make fmt`)
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true
