@@ -14,7 +14,7 @@ Static photography site with a full-screen photoblog slideshow and a grid-based 
 
 ## Stack
 
-**Python:** Python 3.12+, Pillow, pillow-heif, Jinja2, exifread, PyYAML, uv
+**Python:** Python 3.14+, Pillow, pillow-heif, Jinja2, exifread, PyYAML, uv
 
 **JavaScript:** Vue 3, Vue Router, Pinia, TypeScript, Vite, Tailwind CSS, Radix Vue, Lucide
 
@@ -35,7 +35,7 @@ Static photography site with a full-screen photoblog slideshow and a grid-based 
 | `make build` | Run the full build pipeline (JS bundle + Python image pipeline) |
 | `make serve` | Build Python pipeline, then start the Vite dev server on localhost |
 | `make deploy` | Full build, then rsync `output/` to `fmor.in:/data/fmor.in/htdocs` |
-| `make fmt` | Format Python (ruff) and JS/HTML (prettier) |
+| `make fmt` | Format Python (ruff) and JS/TS/Vue (eslint) |
 | `make test` | Run pytest |
 
 ## Build pipeline

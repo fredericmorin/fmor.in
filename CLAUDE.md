@@ -7,7 +7,7 @@ Static photography site. Python image pipeline + Vue 3 SPA → HTML/CSS/JS outpu
 - `make build` — full build (JS bundle + Python pipeline)
 - `make serve` — run Python pipeline, then start Vite dev server
 - `make deploy` — full build + rsync to fmor.in:/data/fmor.in/htdocs
-- `make fmt` — format Python (ruff) and JS/HTML (prettier)
+- `make fmt` — format Python (ruff) and JS/TS/Vue (eslint)
 - `make lint` — lint Python (ruff) and JS (eslint)
 - `make test` — run tests
 
