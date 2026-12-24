@@ -36,7 +36,10 @@ Static photography site with a full-screen photoblog slideshow and a grid-based 
 | `make serve` | Build Python pipeline, then start the Vite dev server on localhost |
 | `make deploy` | Full build, then rsync `output/` to `fmor.in:/data/fmor.in/htdocs` |
 | `make fmt` | Format Python (ruff) and JS/TS/Vue (eslint) |
+| `make lint` | Lint Python (ruff) and JS/TS/Vue (eslint) |
 | `make test` | Run pytest |
+| `make clean` | Delete `output/` and `static/dist/` |
+| `make upgrade` | Upgrade Python dependencies and update `uv.lock` |
 
 ## Build pipeline
 

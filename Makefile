@@ -19,16 +19,16 @@ deploy: build
 	rsync -av output/ fmor.in:/data/fmor.in/htdocs
 
 test:
-	uv run --extra dev pytest
+	uv run pytest
 
 fmt:
-	uvx ruff@0.15.9 format .
-	uvx ruff@0.15.9 check --fix .
+	uv run --only-group dev ruff format .
+	uv run --only-group dev ruff check --fix .
 	npm run fmt
 
 lint:
-	uvx ruff@0.15.9 check .
+	uv run --only-group dev ruff check .
 	npm run lint
 
 upgrade:
-	uv sync --all-extras -U
+	uv sync -U
