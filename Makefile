@@ -22,12 +22,12 @@ test:
 	uv run --extra dev pytest
 
 fmt:
-	uvx ruff format .
-	uvx ruff check --fix .
+	uvx ruff@0.15.9 format .
+	uvx ruff@0.15.9 check --fix .
 	npm run fmt
 
 lint:
-	uvx ruff check .
+	uvx ruff@0.15.9 check .
 	npm run lint
 
 upgrade:
